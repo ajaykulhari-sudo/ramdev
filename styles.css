@@ -887,14 +887,16 @@ footer {
   position: relative;
   z-index: 5;
   margin-top: -62px;
-  margin-bottom: 28px;
+  margin-bottom: 0;
+  /* The base `section` rule pads 120px top AND bottom. The top pad, with the
+     negative margin above, is what floats the card over the hero — keep it.
+     The bottom pad is dead space under the card, so zero it and let the seam
+     to Welcome be controlled deliberately below. */
+  padding-bottom: 0;
   /* Clears the fixed nav when arriving via the #book anchor. */
   scroll-margin-top: 96px;
 }
-/* The welcome section follows the booking bar on the homepage; without this it
-   inherits the full 120px section padding and leaves a cavernous gap under the
-   card. Tighten just that first seam. */
-.booking + .welcome { padding-top: 56px; }
+.booking + .welcome { padding-top: 48px; }
 .booking-card {
   background: var(--bg);
   border: 1px solid var(--line);
@@ -957,12 +959,12 @@ footer {
 .booking-note strong { color: var(--ink-soft); font-weight: 500; }
 
 @media (max-width: 980px) {
-  .booking { margin-top: -40px; margin-bottom: 24px; }
+  .booking { margin-top: -40px; margin-bottom: 0; }
   .booking-form { grid-template-columns: 1fr 1fr; gap: 20px; }
   .booking-form .btn { grid-column: 1 / -1; width: 100%; text-align: center; }
 }
 @media (max-width: 580px) {
-  .booking { margin-top: 0; padding-top: 40px; margin-bottom: 24px; }
+  .booking { margin-top: 0; padding-top: 40px; margin-bottom: 0; }
   .booking-card { padding: 22px 20px; }
   .booking-form { grid-template-columns: 1fr; gap: 18px; }
 }
@@ -1063,7 +1065,7 @@ footer {
   flex-wrap: wrap;
 }
 
-/* ───────── Floating WhatsApp + Call actions ───────── */
+/* ───────── Floating actions — Book Now (primary) + WhatsApp ───────── */
 .floating-actions {
   position: fixed;
   right: 22px;
@@ -1071,28 +1073,63 @@ footer {
   z-index: 200;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 12px;
 }
-.floating-actions a {
-  width: 54px;
+.floating-actions .fab {
   height: 54px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   box-shadow: 0 10px 24px rgba(34, 32, 27, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.floating-actions a:hover {
+.floating-actions .fab:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(34, 32, 27, 0.34);
+  box-shadow: 0 16px 32px rgba(34, 32, 27, 0.34);
 }
-.floating-actions a svg { width: 26px; height: 26px; display: block; }
-.floating-actions .fab-whatsapp { background: #25D366; }
-.floating-actions .fab-call { background: var(--accent); }
+.floating-actions .fab svg { display: block; flex-shrink: 0; }
+/* WhatsApp — the round secondary action */
+.floating-actions .fab-whatsapp {
+  width: 54px;
+  border-radius: 50%;
+  background: #25D366;
+}
+.floating-actions .fab-whatsapp svg { width: 27px; height: 27px; }
+/* Book Now — the grounded primary CTA, in the brand ink so it reads first */
+.floating-actions .fab-book {
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.floating-actions .fab-book svg { width: 19px; height: 19px; }
+.floating-actions .fab-book:hover { background: var(--accent-dark); }
 @media (max-width: 600px) {
   .floating-actions { right: 16px; bottom: 16px; gap: 10px; }
-  .floating-actions a { width: 50px; height: 50px; }
-  .floating-actions a svg { width: 24px; height: 24px; }
+  .floating-actions .fab { height: 50px; }
+  .floating-actions .fab-whatsapp { width: 50px; }
+  .floating-actions .fab-whatsapp svg { width: 25px; height: 25px; }
+  .floating-actions .fab-book { padding: 0 20px; font-size: 12px; }
 }
+
+/* ───────── Footer social (Instagram) ───────── */
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(245, 241, 234, 0.75);
+  transition: color 0.2s ease;
+}
+.footer-social:hover { color: var(--bg); }
+.footer-social svg { width: 20px; height: 20px; flex-shrink: 0; }
