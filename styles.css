@@ -186,8 +186,14 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background-image: url('images/property-reception-lobby-3.jpg');
-  background-size: cover; background-position: center;
+  background-image: url('images/property-cover-1.jpg');
+  /* Cover fills the frame; the scale zooms in on the sandstone facade to crop
+     the roadside shop, wires and the wide foreground road out at the edges.
+     The hero's overflow:hidden clips the overscaled layer, so no tiling. */
+  background-size: cover;
+  background-position: 50% 40%;
+  transform: scale(1.4);
+  transform-origin: 50% 40%;
   z-index: 1;
 }
 /* A brand-tinted, cinematic wash — dark teal-ink veil for a premium mood and
